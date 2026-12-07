@@ -43,3 +43,42 @@ inputTanggal.addEventListener("input", () => {
 
 ==============================================================================================================================================
 
+# TaskKu — To-Do List dengan Autentikasi Client-Side
+project kelompok · Pemrograman Berbasis Web 
+
+## Struktur
+```
+todo-app/
+├── index.html          Halaman Masuk + Daftar (tab)
+├── dashboard.html      Dashboard To-Do (hanya untuk yang sudah login)
+├── css/style.css       Gaya: mobile-first, Flexbox + Grid, dark mode
+└── js/
+    ├── auth.js         Pustaka bersama: localStorage, hash, register, login, sesi, to-do
+    ├── halaman-auth.js Logika form login/register + validasi
+    └── dashboard.js    Logika to-do: tambah, centang, hapus, filter, logout
+```
+
+## Alur
+1. **Daftar** → validasi → akun disimpan di `localStorage["users"]` (password di-hash SHA-256 + salt).
+2. **Masuk** (username atau email) → sesi dibuat di `localStorage["session"]` (berlaku 2 jam).
+3. **Dashboard** → penjaga sesi; tanpa sesi valid otomatis kembali ke login.
+4. **Keluar** → sesi dihapus. Logout di tab lain, atau sesi habis, ikut mengeluarkan halaman yang terbuka.
+
+## Skema localStorage
+| Kunci | Isi |
+|---|---|
+| `users` | `[{ id, username, email, salt, passwordHash, dibuat }]` |
+| `session` | `{ userId, username, masukPada, berakhirPada }` |
+| `todos_<userId>` | `[{ id, teks, selesai, dibuat }]` (terpisah per akun) |
+| `tema` | `"dark"` / `"light"` |
+
+## Pemetaan ke modul
+| Modul | yang Dipakai  |
+|---|---|
+| 2 HTML Semantik | `header/main/section/aside/footer`, `form`, `dl`, `progress` |
+| 3 CSS Responsif | Grid dashboard 1→2 kolom (768px), Flexbox header/form, variabel CSS |
+| 4 JS & DOM | `createElement`, `replaceChildren`, `classList`, `textContent` |
+| 5 Event Handling | `submit` + `preventDefault`, **event delegation** pada daftar to-do |
+| 6 Validasi Form | atribut HTML5, Constraint Validation API, `setCustomValidity`, konfirmasi password, error per field di DOM |
+| 7 Client-side State | `localStorage` + `JSON.stringify/parse`, fungsi inisialisasi |
+
