@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskKu — Masuk atau Daftar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js"></script>
+</head>
+<body class="halaman-auth">
+
+  <header class="situs-header">
+    <h1>TaskKu</h1>
+    <button id="btn-tema" class="btn btn-garis" type="button">Mode Gelap</button>
+  </header>
+
+  <main>
+    <section class="kartu kartu-auth" aria-labelledby="judul-auth">
+      <h2 id="judul-auth">Selamat datang</h2>
+      <p class="sub">Masuk untuk mengelola daftar tugasmu.</p>
+
+      <p id="notif" class="notif" role="status" hidden></p>
+
+      <div class="tab" role="tablist" aria-label="Pilih formulir">
+        <button type="button" role="tab" id="tab-login" aria-controls="form-login" aria-selected="true">Masuk</button>
+        <button type="button" role="tab" id="tab-daftar" aria-controls="form-daftar" aria-selected="false">Daftar</button>
+      </div>
+
+      <!-- ===== FORM LOGIN ===== -->
+      <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="field">
+          <label for="login-identitas">Username atau Email</label>
+          <input type="text" id="login-identitas" data-label="Username/email" autocomplete="username" required>
+          <span class="pesan-error" id="error-login-identitas" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-grup">
+            <input type="password" id="login-password" data-label="Password" autocomplete="current-password" required>
+            <button type="button" class="btn-lihat" data-target="login-password" aria-label="Tampilkan password">Lihat</button>
+          </div>
+          <span class="pesan-error" id="error-login-password" aria-live="polite"></span>
+        </div>
+
+        <p class="pesan-error pesan-form" id="error-form-login" aria-live="polite"></p>
+        <button type="submit" class="btn btn-utama btn-penuh">Masuk</button>
+      </form>
+
+      <!-- ===== FORM DAFTAR ===== -->
+      <form id="form-daftar" role="tabpanel" aria-labelledby="tab-daftar" novalidate hidden>
+        <div class="field">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" data-label="Username" autocomplete="username"
+                 required minlength="4" maxlength="20" pattern="[A-Za-z0-9_]+"
+                 title="Username hanya boleh berisi huruf, angka, dan garis bawah (_)">
+          <span class="pesan-error" id="error-reg-username" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" data-label="Email" autocomplete="email" required>
+          <span class="pesan-error" id="error-reg-email" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <div class="input-grup">
+            <input type="password" id="reg-password" data-label="Password" data-aturan="password"
+                   autocomplete="new-password" required minlength="8">
+            <button type="button" class="btn-lihat" data-target="reg-password" aria-label="Tampilkan password">Lihat</button>
+          </div>
+          <span class="petunjuk">Minimal 8 karakter, mengandung huruf dan angka.</span>
+          <span class="pesan-error" id="error-reg-password" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="reg-konfirmasi">Konfirmasi Password</label>
+          <div class="input-grup">
+            <input type="password" id="reg-konfirmasi" data-label="Konfirmasi password" data-aturan="konfirmasi"
+                   autocomplete="new-password" required>
+            <button type="button" class="btn-lihat" data-target="reg-konfirmasi" aria-label="Tampilkan password">Lihat</button>
+          </div>
+          <span class="pesan-error" id="error-reg-konfirmasi" aria-live="polite"></span>
+        </div>
+
+        <p class="pesan-error pesan-form" id="error-form-daftar" aria-live="polite"></p>
+        <button type="submit" class="btn btn-utama btn-penuh">Buat Akun</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="situs-footer">
+    <p>&copy; 2026 TaskKu — Mini project Pemrograman Berbasis Web</p>
+  </footer>
+
+  <script src="js/halaman-auth.js"></script>
+</body>
+</html>

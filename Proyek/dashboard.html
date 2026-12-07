@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskKu — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js"></script>
+  <!-- Penjaga halaman: tanpa sesi valid, langsung kembali ke login (sebelum halaman tampil) -->
+  <script>
+    if (!ambilSesi()) location.replace("index.html");
+  </script>
+</head>
+<body class="halaman-dashboard">
+
+  <header class="situs-header">
+    <h1>TaskKu</h1>
+    <nav class="aksi-header" aria-label="Menu akun">
+      <span id="salam" class="salam"></span>
+      <button id="btn-tema" class="btn btn-garis" type="button">Mode Gelap</button>
+      <button id="btn-logout" class="btn btn-bahaya" type="button">Keluar</button>
+    </nav>
+  </header>
+
+  <main class="tata-dashboard">
+    <section class="kartu" aria-labelledby="judul-todo">
+      <h2 id="judul-todo">Daftar Tugas</h2>
+
+      <form id="form-todo" novalidate>
+        <label for="input-todo" class="sr-only">Tugas baru</label>
+        <div class="baris-tambah">
+          <input type="text" id="input-todo" placeholder="Apa yang ingin kamu kerjakan?"
+                 required minlength="3" maxlength="100" autocomplete="off">
+          <button type="submit" class="btn btn-utama">Tambah</button>
+        </div>
+        <span class="pesan-error" id="error-todo" aria-live="polite"></span>
+      </form>
+
+      <div class="filter" role="group" aria-label="Filter tugas">
+        <button type="button" class="btn-filter aktif" data-filter="semua">Semua</button>
+        <button type="button" class="btn-filter" data-filter="aktif">Belum selesai</button>
+        <button type="button" class="btn-filter" data-filter="selesai">Selesai</button>
+      </div>
+
+      <ul id="daftar-todo" class="daftar-todo"></ul>
+      <p id="kosong" class="kosong" hidden></p>
+
+      <div class="aksi-selesai">
+        <button type="button" id="btn-hapus-selesai" class="btn btn-garis">Hapus yang sudah selesai</button>
+        <div id="konfirmasi-hapus-selesai" class="konfirmasi-hapus" role="alertdialog" aria-labelledby="teks-konfirmasi-hapus" hidden>
+          <span id="teks-konfirmasi-hapus"></span>
+          <div class="aksi-konfirmasi">
+            <button type="button" id="btn-konfirmasi-hapus" class="btn btn-bahaya">Ya, hapus</button>
+            <button type="button" id="btn-batal-hapus" class="btn btn-garis">Batal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="samping" aria-label="Ringkasan dan info sesi">
+      <section class="kartu" aria-labelledby="judul-ringkasan">
+        <h2 id="judul-ringkasan">Ringkasan</h2>
+        <dl class="statistik">
+          <div><dt>Total</dt><dd id="stat-total">0</dd></div>
+          <div><dt>Belum selesai</dt><dd id="stat-aktif">0</dd></div>
+          <div><dt>Selesai</dt><dd id="stat-selesai">0</dd></div>
+        </dl>
+        <progress id="progres" max="100" value="0" aria-label="Persentase tugas selesai"></progress>
+        <p id="teks-progres" class="petunjuk">0% selesai</p>
+      </section>
+
+      <section class="kartu" aria-labelledby="judul-sesi">
+        <h2 id="judul-sesi">Info Sesi</h2>
+        <dl class="info-sesi">
+          <dt>Akun</dt><dd id="sesi-user"></dd>
+          <dt>Masuk pada</dt><dd id="sesi-masuk"></dd>
+          <dt>Sesi berakhir</dt><dd id="sesi-akhir"></dd>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="situs-footer">
+    <p>&copy; 2026 TaskKu — Mini project Pemrograman Berbasis Web</p>
+  </footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
